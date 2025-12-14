@@ -1,0 +1,308 @@
+/* ==================== RESET & BASE ==================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #4338ca;
+  --primary-hover: #3730a3;
+  --success-color: #059669;
+  --success-bg: #d1fae5;
+  --error-color: #dc2626;
+  --error-bg: #fee2e2;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-100: #f5f5f5;
+  --white: #ffffff;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--gray-100);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+/* ==================== LAYOUT ==================== */
+.hangman-game {
+  text-align: center;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.hangman-game h1 {
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 700;
+}
+
+/* ==================== START SCREEN ==================== */
+.start-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+/* ==================== BUTTONS ==================== */
+.start-button,
+.restart-button {
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  padding: 0.9375rem 2.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.start-button:hover,
+.restart-button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3);
+}
+
+.start-button:active,
+.restart-button:active {
+  transform: translateY(0);
+}
+
+.restart-button {
+  font-size: 1.2rem;
+  padding: 0.75rem 1.875rem;
+  margin-top: 1.25rem;
+}
+
+/* ==================== QUESTION DISPLAY ==================== */
+.question-display {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  margin-bottom: 2rem;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+/* ==================== GAME CONTAINER ==================== */
+.game-container {
+  display: flex;
+  justify-content: center;
+  gap: 3.125rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.875rem;
+  align-items: center;
+}
+
+/* ==================== GALLOWS ==================== */
+.gallows-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  min-width: 200px;
+  min-height: 250px;
+}
+
+.gallows-svg {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+/* ==================== GAME BOARD ==================== */
+.game-board {
+  min-width: 300px;
+  padding: 1.25rem;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.answer-display {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.5rem;
+  color: var(--primary-color);
+  font-family: "Courier New", monospace;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  word-break: break-word;
+}
+
+/* ==================== LETTER BUTTONS ==================== */
+.letter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  max-width: 600px;
+}
+
+.letter-button {
+  width: 40px;
+  height: 40px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.letter-button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(67, 56, 202, 0.3);
+}
+
+.letter-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.letter-button:disabled {
+  background-color: var(--gray-400);
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.letter-button.guessed {
+  background-color: var(--gray-500);
+}
+
+.letter-button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* ==================== RESULT MESSAGE ==================== */
+.result-message {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-weight: 700;
+  margin: 1.25rem 0;
+  padding: 0.9375rem;
+  border-radius: 8px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-message.won {
+  color: var(--success-color);
+  background-color: var(--success-bg);
+}
+
+.result-message.lost {
+  color: var(--error-color);
+  background-color: var(--error-bg);
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.hidden {
+  display: none !important;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+  .game-container {
+    flex-direction: column;
+    gap: 1.875rem;
+  }
+
+  .hangman-game h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .letter-buttons {
+    max-width: 100%;
+  }
+
+  .letter-button {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .start-button,
+  .restart-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.25rem;
+  }
+
+  .game-board {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .answer-display {
+    font-size: 1.25rem;
+    letter-spacing: 0.25rem;
+  }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+  .start-button,
+  .restart-button,
+  .letter-button {
+    display: none;
+  }
+}

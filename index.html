@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Hangman Game - Guess the word before the hangman is drawn"
+    />
+    <title>Hangman Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="hangman-game" role="main">
+      <header>
+        <h1>Hangman Game</h1>
+      </header>
+
+      <section id="start-screen" class="start-screen" aria-label="Start game">
+        <button
+          id="start-button"
+          class="start-button"
+          type="button"
+          aria-label="Start game"
+        >
+          Start
+        </button>
+      </section>
+
+      <section id="game-content" class="hidden" aria-label="Game">
+        <div
+          id="question-display"
+          class="question-display"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <div class="game-container">
+          <figure class="gallows-container" aria-label="Gallows">
+            <svg
+              class="gallows-svg"
+              viewBox="0 0 200 250"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <line
+                x1="20"
+                y1="230"
+                x2="80"
+                y2="230"
+                stroke="#4338ca"
+                stroke-width="3"
+              />
+              <line
+                x1="50"
+                y1="230"
+                x2="50"
+                y2="20"
+                stroke="#4338ca"
+                stroke-width="3"
+              />
+              <line
+                x1="50"
+                y1="20"
+                x2="150"
+                y2="20"
+                stroke="#4338ca"
+                stroke-width="3"
+              />
+              <line
+                x1="150"
+                y1="20"
+                x2="150"
+                y2="50"
+                stroke="#4338ca"
+                stroke-width="3"
+              />
+              <g id="body-parts" aria-label="Body parts"></g>
+            </svg>
+          </figure>
+
+          <div class="game-info">
+            <div class="game-board" role="region" aria-label="Answer">
+              <div
+                id="answer-display"
+                class="answer-display"
+                aria-live="polite"
+              ></div>
+            </div>
+
+            <nav
+              id="letter-buttons"
+              class="letter-buttons"
+              role="group"
+              aria-label="Letters"
+            ></nav>
+          </div>
+        </div>
+
+        <div
+          id="result-message"
+          class="result-message hidden"
+          role="alert"
+          aria-live="assertive"
+        ></div>
+        <button
+          id="restart-button"
+          class="restart-button hidden"
+          type="button"
+          aria-label="Restart game"
+        >
+          Play Again
+        </button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
